@@ -23,6 +23,14 @@
   "news_title": "Our news",
   "news_subtitle": "Find here all the latest news, events and publications from FIADEC-COOP-CA.",
   "news_read_more": "Read more →",
+  "news_page_kicker": "Life at your cooperative",
+  "news_page_cta": "Explore the news",
+  "news_page_image_alt": "FIADEC-COOP-CA team",
+  "news_page_section_title": "The latest from FIADEC",
+  "news_page_section_subtitle": "Announcements, highlights and updates from FIADEC-COOP-CA.",
+  "news_page_contact_cta": "Contact us",
+  "news_page_contact_title": "Questions about our services?",
+  "news_page_contact_description": "Our team is here to help you find the right information.",
   "buy": "Buy",
   "paymentPage": "Payment",
   "paymentList": "Payment list",
@@ -1822,6 +1830,12 @@
     "institutional_title": "A Trusted Institution",
     "institutional_text_1": "FIADEC-COOP-CA is a licensed microfinance institution dedicated to financial empowerment in Cameroon. We combine the rigor of professional banking with the warmth of local community engagement.",
     "institutional_text_2": "Our approach ensures every interaction is structured, clear and secure, reflecting our institutional stability. We favor transparency through clear information architecture, ensuring accessibility for all our members.",
+    "leadership_eyebrow": "General Management",
+    "leadership_title": "Leadership committed to our members",
+    "leadership_name": "Mrs. KENFACK",
+    "leadership_role": "Managing Director",
+    "leadership_text": "Meet Mrs. KENFACK, Managing Director of FIADEC-COOP-CA.",
+    "leadership_portrait_alt": "Portrait of Mrs. KENFACK, Managing Director of FIADEC-COOP-CA",
     "badge_title": "1st category licensed microfinance institution",
     "badge_text": "COBAC Decision N° D-2014/151 of 18/11/2014 — MINFI Order N°00000205 of 14 April 2015",
     "license_title": "Legal information",
@@ -1943,6 +1957,10 @@
     "req_4_desc": "A minimum initial deposit depending on the chosen account type (from 1,500 FCFA).",
     "req_5_title": "NIU (Tax registration)",
     "req_5_desc": "Tax registration certificate (NIU) for business accounts.",
+    "req_6_title": "Location map",
+    "req_6_desc": "A document showing how to locate your home.",
+    "req_7_title": "Eneo bill",
+    "req_7_desc": "A recent Eneo bill serving as proof of address.",
     "large_cta_button": "Open an account now",
     "large_cta_note": "Visit your nearest branch to finalize"
   },
@@ -2059,43 +2077,95 @@
     "no_results_reset": "See all questions",
     "q1_question": "What is FIADEC-COOP-CA?",
     "q1_answer": "FIADEC-COOP-CA (Financière d'Appui au Développement Économique et Communautaire) is a licensed microfinance institution in Cameroon. We offer accounts, savings and loan solutions to support individuals, cooperatives and small businesses in their projects.",
-    "q1_tags": ["overview", "institution", "microfinance"],
+    "q1_tags": [
+      "overview",
+      "institution",
+      "microfinance"
+    ],
     "q2_question": "Who can become a member of FIADEC-COOP-CA?",
     "q2_answer": "Any adult with a valid ID can open an account, as well as cooperatives, associations and small businesses that are duly registered.",
-    "q2_tags": ["membership", "member", "eligibility"],
+    "q2_tags": [
+      "membership",
+      "member",
+      "eligibility"
+    ],
     "q3_question": "Which regions are you present in?",
     "q3_answer": "We are based in Cameroon and operate several branches across the country to support our members close to where they work.",
-    "q3_tags": ["branches", "location", "areas"],
+    "q3_tags": [
+      "branches",
+      "location",
+      "areas"
+    ],
     "q4_question": "What types of accounts do you offer?",
     "q4_answer": "We offer a current account for your daily operations, an interest-bearing savings account, and a term deposit to grow your funds over a fixed period.",
-    "q4_tags": ["accounts", "savings", "term deposit"],
+    "q4_tags": [
+      "accounts",
+      "savings",
+      "term deposit"
+    ],
     "q5_question": "What is the minimum deposit to open an account?",
     "q5_answer": "The minimum opening deposit depends on the account type chosen. Our advisors will tell you the exact amount and help you choose the account that suits you best.",
-    "q5_tags": ["deposit", "opening", "amount"],
+    "q5_tags": [
+      "deposit",
+      "opening",
+      "amount"
+    ],
     "q6_question": "What documents are needed to open an account?",
     "q6_answer": "A valid ID, a recent proof of address, two ID photographs and the minimum initial deposit are enough to open your account.",
-    "q6_tags": ["documents", "id", "opening"],
+    "q6_tags": [
+      "documents",
+      "id",
+      "opening"
+    ],
     "q7_question": "What types of loans do you offer?",
     "q7_answer": "We offer personal loans, working capital lines for SMEs, as well as agri-equipment loans for cooperatives and farmers.",
-    "q7_tags": ["loans", "credit", "financing"],
+    "q7_tags": [
+      "loans",
+      "credit",
+      "financing"
+    ],
     "q8_question": "What are the conditions to obtain a loan?",
     "q8_answer": "Loan approval depends on the type of loan, your repayment capacity and your history with FIADEC-COOP-CA. An advisor reviews your file and proposes suitable terms.",
-    "q8_tags": ["conditions", "eligibility", "loan"],
+    "q8_tags": [
+      "conditions",
+      "eligibility",
+      "loan"
+    ],
     "q9_question": "How long does it take to process a loan application?",
     "q9_answer": "Processing time varies depending on the type and amount of the loan. A complete file is usually processed faster; your advisor will give you an estimated timeline once you submit your application.",
-    "q9_tags": ["timeline", "processing", "application"],
+    "q9_tags": [
+      "timeline",
+      "processing",
+      "application"
+    ],
     "q10_question": "How can I contact an advisor?",
     "q10_answer": "You can reach us by phone, WhatsApp, email or through our contact form. You can also visit your nearest branch directly.",
-    "q10_tags": ["contact", "advisor", "branch"],
+    "q10_tags": [
+      "contact",
+      "advisor",
+      "branch"
+    ],
     "q11_question": "What are your opening hours?",
     "q11_answer": "Our branches are open Monday to Friday from 8am to 4:30pm, and Saturday from 8am to 12pm.",
-    "q11_tags": ["hours", "branch", "opening"],
+    "q11_tags": [
+      "hours",
+      "branch",
+      "opening"
+    ],
     "q12_question": "Are my funds secure with FIADEC-COOP-CA?",
     "q12_answer": "Yes. FIADEC-COOP-CA is a licensed and regulated microfinance institution, compliant with national financial standards, which guarantees the security and traceability of your transactions.",
-    "q12_tags": ["security", "license", "trust"],
+    "q12_tags": [
+      "security",
+      "license",
+      "trust"
+    ],
     "q13_question": "What should I do if I lose my card or checkbook?",
     "q13_answer": "Contact your branch or our customer service immediately by phone to block it and secure your account as quickly as possible.",
-    "q13_tags": ["loss", "block", "security"],
+    "q13_tags": [
+      "loss",
+      "block",
+      "security"
+    ],
     "contact_title": "Didn't find an answer?",
     "contact_subtitle": "Our team is here to answer all your specific questions.",
     "contact_email_cta": "Send us an email",
@@ -2181,5 +2251,16 @@
     "reply_fallback": "Thanks for your message! A member of our team will get back to you shortly. You can also reach us directly through our contact page.",
     "input_placeholder": "Type your message...",
     "send": "Send"
-  }
+  },
+  "christmas_site_greeting": "The Christmas spirit is visiting FIADEC",
+  "news_event_category": "Notice to members",
+  "news_event_archive_label": "Information poster · 2026",
+  "news_event_title": "General meeting in Fongo Tongo",
+  "news_event_description": "The FIADEC-COOP-CA poster informed members about the cooperative’s general meeting in Fongo Tongo. It indicated 7 November 2026 at 9:00 a.m. and the meeting venue: the foyer meeting room.",
+  "news_event_date_label": "Announced date",
+  "news_event_date": "7 November 2026 · 9:00 a.m.",
+  "news_event_location_label": "Announced venue",
+  "news_event_location": "Foyer meeting room, Fongo Tongo",
+  "news_event_open_poster": "View the poster",
+  "news_event_poster_alt": "FIADEC-COOP-CA poster informing members of the general meeting in Fongo Tongo on 7 November 2026."
 }

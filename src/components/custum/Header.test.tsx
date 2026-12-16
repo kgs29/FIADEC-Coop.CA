@@ -8,6 +8,14 @@ vi.mock("next/navigation", () => ({
   usePathname: vi.fn().mockReturnValue("/web"),
 }));
 
+vi.mock("motion/react", () => ({
+  AnimatePresence: ({ children }: any) => <>{children}</>,
+  motion: {
+    div: ({ children, ...props }: any) => <div {...props}>{children}</div>,
+  },
+  useReducedMotion: () => false,
+}));
+
 vi.mock("next/image", () => ({
   default: ({ priority, fill, ...props }: any) => <img {...props} />,
 }));

@@ -15,7 +15,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-import logo from "../../assets/logo_fiadec.jpg";
+import ChristmasLogo from "./ChristmasLogo";
 import ngtiLogo from "../../assets/logo_ngti.png";
 
 const FacebookSvg = () => (
@@ -55,7 +55,7 @@ const Social: React.FC<SocialProps> = ({ href = "#", label, children }) => (
     aria-label={label}
     target="_blank"
     rel="noopener noreferrer"
-    className="text-muted-foreground hover:text-primary transition-all duration-200 hover:scale-125 inline-flex"
+    className="fiadec-social-link text-muted-foreground hover:text-primary transition-all duration-200 hover:scale-125 inline-flex"
   >
     {children}
   </a>
@@ -131,7 +131,7 @@ const NewsletterForm = () => {
   );
 };
 
-export default function Footer(): React.ReactElement {
+export default function Footer({ christmasMode = false }: Readonly<{ christmasMode?: boolean }>): React.ReactElement {
   const { t } = useTranslation();
   const whatsappLink = `https://wa.me/${PHONE.replace(/\D/g, "")}`;
   const mapsQuery = encodeURIComponent(LOCATION);
@@ -140,6 +140,7 @@ export default function Footer(): React.ReactElement {
     { href: "/web", label: t("custum.header.nav.home") },
     { href: "/web/accounts", label: t("custum.header.nav.accounts") },
     { href: "/web/services", label: t("custum.header.nav.services") },
+    { href: "/web/news", label: t("custum.header.nav.news") },
     { href: "/web/contact-us", label: t("custum.header.nav.contact_us") },
   ];
 
@@ -151,7 +152,7 @@ export default function Footer(): React.ReactElement {
   ];
 
   return (
-    <footer className="bg-muted text-foreground py-16 px-4 sm:px-6 lg:px-8 border-t border-border">
+    <footer data-fiad-reveal className={`${christmasMode ? "fiadec-christmas-footer" : ""} bg-muted text-foreground py-16 px-4 sm:px-6 lg:px-8 border-t border-border`}>
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-8 mb-10">
 
@@ -159,7 +160,13 @@ export default function Footer(): React.ReactElement {
           <div className="lg:col-span-2 space-y-4">
             <div>
               <div className="inline-flex items-center gap-3 bg-card rounded-lg px-3 py-2 shadow-sm mb-3">
-                <Image src={logo} alt="FIADEC-COOP-CA" width={52} height={52} className="h-13 w-13 object-contain rounded-md" priority />
+                <ChristmasLogo
+                  isChristmas={christmasMode}
+                  width={52}
+                  height={52}
+                  imageClassName="h-13 w-13 object-contain rounded-md"
+                  priority
+                />
                 <span className="font-poppins font-bold text-primary">FIADEC-COOP-CA</span>
               </div>
               <p className="text-primary text-xs font-semibold italic mb-2">{t("custum.footer.slogan")}</p>
@@ -193,7 +200,7 @@ export default function Footer(): React.ReactElement {
             <div className="pt-4">
               <Link
                 href="/web/accounts"
-                className="inline-block bg-primary hover:bg-primary/90 text-primary-foreground px-4 py-2 rounded-lg transition-all hover:shadow-lg text-sm font-medium"
+                className="fiadec-interactive-button inline-block bg-primary hover:bg-primary/90 text-primary-foreground px-4 py-2 rounded-lg transition-all hover:shadow-lg text-sm font-medium"
               >
                 {t("custum.footer.open_account")}
               </Link>
@@ -210,7 +217,7 @@ export default function Footer(): React.ReactElement {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-muted-foreground hover:text-primary transition-all hover:translate-x-1 inline-block text-sm"
+                    className="fiadec-footer-link text-muted-foreground hover:text-primary transition-all hover:translate-x-1 inline-block text-sm"
                   >
                     {link.label}
                   </Link>
@@ -229,7 +236,7 @@ export default function Footer(): React.ReactElement {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-muted-foreground hover:text-primary transition-all hover:translate-x-1 inline-block text-sm"
+                    className="fiadec-footer-link text-muted-foreground hover:text-primary transition-all hover:translate-x-1 inline-block text-sm"
                   >
                     {link.label}
                   </Link>
@@ -251,7 +258,7 @@ export default function Footer(): React.ReactElement {
               ].map(({ name, image }) => (
                 <div
                   key={name}
-                  className="flex items-center justify-center bg-card border border-border rounded-lg px-3 py-2 hover:border-primary/50 transition-all duration-200"
+                  className="fiadec-motion-card flex items-center justify-center bg-card border border-border rounded-lg px-3 py-2 hover:border-primary/50 transition-all duration-200"
                 >
                   <Image
                     src={image}

@@ -4,13 +4,13 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { useLogoutMutation } from "@/store/apis/auth/authentication.api";
 import i18n from "@/locale/i18n";
 import { t } from "i18next";
-import { Check, ChevronDown, Globe, Loader2, Menu, UserRound, X } from "lucide-react";
-import Image from "next/image";
+import { Check, ChevronDown, Globe, Loader2, Menu, Sparkles, UserRound, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import logo from "../../assets/logo_fiadec.jpg";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import ChristmasLogo from "./ChristmasLogo";
 import { Button } from "../ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "../ui/dialog";
 import {
@@ -27,13 +27,16 @@ type NavEntry =
   | { type: "link"; href: string; label: string; isActive: boolean }
   | { type: "group"; label: string; isActive: boolean; items: SimpleLink[] };
 
-export default function Header() {
+type HeaderProps = Readonly<{ christmasMode?: boolean }>;
+
+export default function Header({ christmasMode = false }: HeaderProps) {
   const { t } = useTranslation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [openMobileGroup, setOpenMobileGroup] = useState<string | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [currentLang, setCurrentLang] = useState(i18n.language ?? "fr");
+  const reduceMotion = useReducedMotion();
   const pathname: string = usePathname();
   const isHomePage = pathname === "/web";
   const isTransparent = isHomePage && !isScrolled;
@@ -75,6 +78,12 @@ export default function Header() {
       isActive: pathname === "/web/services",
     },
     {
+      type: "link",
+      href: "/web/news",
+      label: t("custum.header.nav.news"),
+      isActive: pathname.startsWith("/web/news"),
+    },
+    {
       type: "group",
       label: t("custum.header.nav.company"),
       isActive: aboutLinks.some((item) => item.isActive),
@@ -96,17 +105,16 @@ export default function Header() {
         isTransparent
           ? "border-transparent bg-transparent shadow-none"
           : "border-border bg-card/95 shadow-sm backdrop-blur-xl supports-[backdrop-filter]:bg-card/90"
-      }`}
+      } ${christmasMode ? "fiadec-christmas-header" : ""}`}
     >
       <div className="px-4 md:px-8 lg:px-16 xl:px-20 mx-auto w-full">
         <div className="flex items-center justify-between py-2">
           <Link href="/web" className="flex items-center gap-3 shrink-0">
-            <Image
-              src={logo}
-              alt="FIADEC-COOP-CA"
+            <ChristmasLogo
+              isChristmas={christmasMode}
               width={56}
               height={56}
-              className="h-12 w-12 md:h-14 md:w-14 object-contain rounded-md hover:opacity-90 transition-opacity"
+              imageClassName="h-12 w-12 md:h-14 md:w-14 object-contain rounded-md hover:opacity-90 transition-opacity"
               priority
             />
             <span
@@ -116,6 +124,12 @@ export default function Header() {
             >
               FIADEC-COOP CA
             </span>
+            {christmasMode && (
+              <span className="fiadec-christmas-greeting hidden 2xl:inline-flex">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                {t("christmas_site_greeting")}
+              </span>
+            )}
           </Link>
 
           <nav className="hidden lg:flex items-center gap-1">
@@ -130,7 +144,7 @@ export default function Header() {
                       : isTransparent
                         ? "text-white hover:text-white hover:bg-white/15"
                         : "hover:text-primary text-foreground hover:bg-primary/10"
-                  } px-3.5 py-1.5 text-sm font-medium rounded-full transition-all duration-200`}
+                  } px-3.5 py-1.5 text-sm font-medium rounded-full transition-all duration-200 fiadec-nav-link`}
                 >
                   {entry.label}
                 </Link>
@@ -138,7 +152,7 @@ export default function Header() {
                 <DropdownMenu key={entry.label}>
                   <DropdownMenuTrigger asChild>
                     <button
-                      className={`flex items-center gap-1 px-3.5 py-1.5 text-sm font-medium rounded-full transition-all duration-200 ${
+                      className={`flex items-center gap-1 px-3.5 py-1.5 text-sm font-medium rounded-full transition-all duration-200 fiadec-nav-link ${
                         entry.isActive
                           ? "bg-primary text-primary-foreground shadow-md shadow-primary/30"
                           : isTransparent
@@ -168,8 +182,8 @@ export default function Header() {
             <LangSwitcher currentLang={currentLang} onChange={handleLangChange} light={isTransparent} />
             <ThemeToggle />
             <Link
-              href="#" // TODO: ajouter le lien de l'espace client
-              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-semibold rounded-full transition-all duration-200 ${
+              href="/web/login"
+              className={`fiadec-interactive-button inline-flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-semibold rounded-full transition-all duration-200 ${
                 isTransparent
                   ? "bg-white text-primary hover:bg-white/90"
                   : "bg-primary text-primary-foreground hover:bg-primary/90"
@@ -195,8 +209,17 @@ export default function Header() {
           </div>
         </div>
 
-        {isMenuOpen && (
-          <div className="lg:hidden border-t border-border pb-4 pt-2 space-y-1 bg-card/95 backdrop-blur-xl rounded-b-2xl">
+        <AnimatePresence initial={false}>
+          {isMenuOpen && (
+          <motion.div
+            key="mobile-navigation"
+            initial={reduceMotion ? false : { opacity: 0, height: 0, y: -8 }}
+            animate={{ opacity: 1, height: "auto", y: 0 }}
+            exit={reduceMotion ? undefined : { opacity: 0, height: 0, y: -5 }}
+            transition={{ duration: reduceMotion ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
+            style={{ overflow: "hidden" }}
+            className="lg:hidden border-t border-border pb-4 pt-2 space-y-1 bg-card/95 backdrop-blur-xl rounded-b-2xl"
+          >
             {navEntries.map((entry) =>
               entry.type === "link" ? (
                 <Link
@@ -248,16 +271,44 @@ export default function Header() {
               ),
             )}
             <Link
-              href="#" // TODO: ajouter le lien de l'espace client
+              href="/web/login"
               className="flex items-center justify-center gap-2 mx-2 mt-3 py-2 px-4 text-sm font-semibold rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 transition-colors"
               onClick={() => setIsMenuOpen(false)}
             >
               <UserRound size={16} />
               {t("custum.header.client_space")}
             </Link>
-          </div>
-        )}
+          </motion.div>
+          )}
+        </AnimatePresence>
       </div>
+
+      {christmasMode && (
+        <div className="fiadec-christmas-garland" aria-hidden="true">
+          <svg viewBox="0 0 1440 42" preserveAspectRatio="none">
+            <path d="M0 3 C180 35 315 4 480 17 S770 34 960 16 S1260 3 1440 25" className="fiadec-garland-wire" />
+            <path d="M0 7 C180 39 315 8 480 21 S770 38 960 20 S1260 7 1440 29" className="fiadec-garland-branch" />
+            <g className="fiadec-garland-light fiadec-garland-light--red">
+              <circle cx="120" cy="20" r="7" /><circle cx="120" cy="20" r="13" className="fiadec-garland-halo" />
+            </g>
+            <g className="fiadec-garland-light fiadec-garland-light--gold">
+              <circle cx="360" cy="17" r="7" /><circle cx="360" cy="17" r="13" className="fiadec-garland-halo" />
+            </g>
+            <g className="fiadec-garland-light fiadec-garland-light--green">
+              <circle cx="600" cy="25" r="7" /><circle cx="600" cy="25" r="13" className="fiadec-garland-halo" />
+            </g>
+            <g className="fiadec-garland-light fiadec-garland-light--red">
+              <circle cx="840" cy="24" r="7" /><circle cx="840" cy="24" r="13" className="fiadec-garland-halo" />
+            </g>
+            <g className="fiadec-garland-light fiadec-garland-light--gold">
+              <circle cx="1080" cy="12" r="7" /><circle cx="1080" cy="12" r="13" className="fiadec-garland-halo" />
+            </g>
+            <g className="fiadec-garland-light fiadec-garland-light--green">
+              <circle cx="1320" cy="16" r="7" /><circle cx="1320" cy="16" r="13" className="fiadec-garland-halo" />
+            </g>
+          </svg>
+        </div>
+      )}
 
       <LogoutModal isDialogOpen={isDialogOpen} onClose={() => setIsDialogOpen(false)} />
     </header>
