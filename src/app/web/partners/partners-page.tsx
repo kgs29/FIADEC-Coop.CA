@@ -23,7 +23,7 @@ export default function PartnersPage() {
 
   return (
     <main className="font-inter">
-      <section className="relative bg-gradient-to-r from-primary to-secondary text-white py-20 px-6 text-center overflow-hidden">
+      <section data-fiad-reveal className="relative bg-gradient-to-r from-primary to-secondary text-white py-20 px-6 text-center overflow-hidden">
         <div className="absolute -top-24 -right-24 w-64 h-64 bg-white/10 rounded-full" />
         <div className="absolute -bottom-24 -left-24 w-64 h-64 bg-white/10 rounded-full" />
         <div className="relative z-10 max-w-3xl mx-auto">
@@ -35,7 +35,7 @@ export default function PartnersPage() {
         </div>
       </section>
 
-      <section className="py-16 px-6">
+      <section data-fiad-reveal className="py-16 px-6">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="text-center lg:text-left">
             <h2 className="font-poppins text-2xl md:text-3xl font-bold text-gray-900 mb-4">
@@ -54,10 +54,10 @@ export default function PartnersPage() {
         </div>
       </section>
 
-      <section className="py-16 px-6 bg-gray-50">
+      <section data-fiad-reveal className="py-16 px-6 bg-gray-50">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
           {categories.map((category) => (
-            <div key={category.title} className="bg-white rounded-2xl shadow-sm p-8 text-center">
+            <div key={category.title} className="fiadec-motion-card bg-white rounded-2xl shadow-sm p-8 text-center">
               <div className="w-16 h-16 mx-auto bg-secondary/10 rounded-2xl flex items-center justify-center mb-5">
                 <category.Icon className="w-7 h-7 text-secondary" />
               </div>
@@ -68,7 +68,7 @@ export default function PartnersPage() {
         </div>
       </section>
 
-      <section className="px-6 pt-20">
+      <section data-fiad-reveal className="px-6 pt-20">
         <div className="max-w-6xl mx-auto relative h-[220px] md:h-[300px] rounded-2xl overflow-hidden shadow-sm">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -79,14 +79,14 @@ export default function PartnersPage() {
         </div>
       </section>
 
-      <section className="py-20 px-6">
+      <section data-fiad-reveal className="py-20 px-6">
         <div className="max-w-6xl mx-auto">
           <h2 className="font-poppins text-3xl md:text-4xl font-bold text-gray-900 text-center mb-14">
             {t("web_partners.benefits_title")}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {benefits.map((benefit) => (
-              <div key={benefit.title} className="text-center p-8 bg-gray-50 rounded-2xl">
+              <div key={benefit.title} className="fiadec-motion-card text-center p-8 bg-gray-50 rounded-2xl">
                 <div className="w-16 h-16 mx-auto bg-primary/10 rounded-2xl flex items-center justify-center mb-5">
                   <benefit.Icon className="w-7 h-7 text-primary" />
                 </div>
@@ -98,7 +98,7 @@ export default function PartnersPage() {
         </div>
       </section>
 
-      <section className="py-16 px-6">
+      <section data-fiad-reveal className="py-16 px-6">
         <div className="max-w-3xl mx-auto relative overflow-hidden rounded-3xl bg-gradient-to-r from-secondary to-primary text-white p-8 md:p-12 text-center shadow-2xl">
           <div className="absolute -top-16 -left-16 w-56 h-56 bg-white/10 rounded-full blur-3xl" />
           <h2 className="font-poppins text-2xl md:text-3xl font-bold mb-3">{t("web_partners.cta_title")}</h2>

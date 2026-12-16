@@ -21,6 +21,14 @@
   "news_title": "Nos actualités",
   "news_subtitle": "Retrouvez ici toutes les dernières nouvelles, événements et publications de FIADEC-COOP-CA.",
   "news_read_more": "Lire la suite →",
+  "news_page_kicker": "La vie de votre coopérative",
+  "news_page_cta": "Explorer les actualités",
+  "news_page_image_alt": "Équipe de FIADEC-COOP-CA",
+  "news_page_section_title": "Le fil de nos actualités",
+  "news_page_section_subtitle": "Communiqués, temps forts et nouvelles de FIADEC-COOP-CA.",
+  "news_page_contact_cta": "Nous contacter",
+  "news_page_contact_title": "Une question sur nos services ?",
+  "news_page_contact_description": "Notre équipe est disponible pour vous orienter.",
   "footerText": "FIADEC-COOP-CA accompagne l'autonomisation financière au Cameroun grâce à des solutions de microfinance accessibles, transparentes et fiables.",
   "contact_us": "Nous contacter",
   "dashboard": "Tableau de bord",
@@ -1818,6 +1826,12 @@
     "institutional_title": "Une Institution de Confiance",
     "institutional_text_1": "FIADEC-COOP-CA est une institution de microfinance agréée, dédiée à l'autonomisation financière au Cameroun. Nous combinons la rigueur de la banque professionnelle avec la chaleur de l'engagement communautaire local.",
     "institutional_text_2": "Notre approche garantit que chaque interaction est structurée, claire et sécurisée, reflétant notre stabilité institutionnelle. Nous privilégions la transparence à travers une architecture de l'information claire, assurant l'accessibilité pour tous nos membres.",
+    "leadership_eyebrow": "Direction générale",
+    "leadership_title": "Une direction engagée auprès de ses membres",
+    "leadership_name": "Mme KENFACK",
+    "leadership_role": "Directrice Générale",
+    "leadership_text": "Découvrez Mme KENFACK, Directrice Générale de FIADEC-COOP-CA.",
+    "leadership_portrait_alt": "Portrait de Mme KENFACK, Directrice Générale de FIADEC-COOP-CA",
     "badge_title": "Établissement de microfinance agréé 1ère catégorie",
     "badge_text": "Décision COBAC N° D-2014/151 du 18/11/2014 — Arrêté MINFI N°00000205 du 14 Avril 2015",
     "license_title": "Informations légales",
@@ -1939,6 +1953,10 @@
     "req_4_desc": "Un dépôt initial minimum selon le type de compte choisi (à partir de 1 500 FCFA).",
     "req_5_title": "NIU (Immatriculation)",
     "req_5_desc": "Attestation d'immatriculation fiscale (NIU) pour les comptes entreprises.",
+    "req_6_title": "Plan de localisation",
+    "req_6_desc": "Document permettant de localiser votre domicile.",
+    "req_7_title": "Facture Eneo",
+    "req_7_desc": "Facture Eneo récente servant de justificatif de domicile.",
     "large_cta_button": "Ouvrir un compte maintenant",
     "large_cta_note": "Rendez-vous dans l'agence la plus proche pour finaliser"
   },
@@ -2055,43 +2073,95 @@
     "no_results_reset": "Voir toutes les questions",
     "q1_question": "Qu'est-ce que FIADEC-COOP-CA ?",
     "q1_answer": "FIADEC-COOP-CA (Financière d'Appui au Développement Économique et Communautaire) est une institution de microfinance agréée au Cameroun. Nous proposons des comptes, de l'épargne et des solutions de crédit pour accompagner les particuliers, les coopératives et les PME dans leurs projets.",
-    "q1_tags": ["présentation", "institution", "microfinance"],
+    "q1_tags": [
+      "présentation",
+      "institution",
+      "microfinance"
+    ],
     "q2_question": "Qui peut devenir membre de FIADEC-COOP-CA ?",
     "q2_answer": "Toute personne majeure disposant d'une pièce d'identité valide peut ouvrir un compte, ainsi que les coopératives, associations et petites entreprises régulièrement constituées.",
-    "q2_tags": ["adhésion", "membre", "éligibilité"],
+    "q2_tags": [
+      "adhésion",
+      "membre",
+      "éligibilité"
+    ],
     "q3_question": "Dans quelles régions êtes-vous présents ?",
     "q3_answer": "Nous sommes basés au Cameroun et disposons de plusieurs agences à travers le pays pour accompagner nos membres au plus près de leurs activités.",
-    "q3_tags": ["agences", "localisation", "zones"],
+    "q3_tags": [
+      "agences",
+      "localisation",
+      "zones"
+    ],
     "q4_question": "Quels types de comptes proposez-vous ?",
     "q4_answer": "Nous proposons un compte courant pour vos opérations quotidiennes, un compte d'épargne rémunéré, ainsi qu'un dépôt à terme pour faire fructifier vos fonds sur une durée fixe.",
-    "q4_tags": ["comptes", "épargne", "dépôt à terme"],
+    "q4_tags": [
+      "comptes",
+      "épargne",
+      "dépôt à terme"
+    ],
     "q5_question": "Quel est le dépôt minimum pour ouvrir un compte ?",
     "q5_answer": "Le dépôt d'ouverture minimum dépend du type de compte choisi. Nos conseillers vous communiquent le montant exact et vous accompagnent dans le choix du compte le plus adapté.",
-    "q5_tags": ["dépôt", "ouverture", "montant"],
+    "q5_tags": [
+      "dépôt",
+      "ouverture",
+      "montant"
+    ],
     "q6_question": "Quels documents sont nécessaires pour ouvrir un compte ?",
     "q6_answer": "Une pièce d'identité valide, un justificatif de domicile récent, deux photos d'identité et le dépôt initial minimum suffisent pour ouvrir votre compte.",
-    "q6_tags": ["documents", "pièces", "ouverture"],
+    "q6_tags": [
+      "documents",
+      "pièces",
+      "ouverture"
+    ],
     "q7_question": "Quels types de crédits proposez-vous ?",
     "q7_answer": "Nous proposons des crédits personnels, des lignes de trésorerie pour les PME, ainsi que des crédits agri-équipement pour les coopératives et exploitants agricoles.",
-    "q7_tags": ["crédits", "prêts", "financement"],
+    "q7_tags": [
+      "crédits",
+      "prêts",
+      "financement"
+    ],
     "q8_question": "Quelles sont les conditions pour obtenir un crédit ?",
     "q8_answer": "L'octroi d'un crédit dépend du type de prêt, de votre capacité de remboursement et de votre historique avec FIADEC-COOP-CA. Un conseiller étudie votre dossier et vous propose les conditions adaptées.",
-    "q8_tags": ["conditions", "éligibilité", "crédit"],
+    "q8_tags": [
+      "conditions",
+      "éligibilité",
+      "crédit"
+    ],
     "q9_question": "Quel est le délai de traitement d'une demande de crédit ?",
     "q9_answer": "Le délai varie selon le type et le montant du crédit demandé. Un dossier complet permet généralement un traitement plus rapide ; votre conseiller vous communique un délai estimatif dès le dépôt de la demande.",
-    "q9_tags": ["délai", "traitement", "dossier"],
+    "q9_tags": [
+      "délai",
+      "traitement",
+      "dossier"
+    ],
     "q10_question": "Comment puis-je contacter un conseiller ?",
     "q10_answer": "Vous pouvez nous contacter par téléphone, WhatsApp, email ou via notre formulaire de contact. Vous pouvez également vous rendre directement dans l'agence la plus proche.",
-    "q10_tags": ["contact", "conseiller", "agence"],
+    "q10_tags": [
+      "contact",
+      "conseiller",
+      "agence"
+    ],
     "q11_question": "Quels sont vos horaires d'ouverture ?",
     "q11_answer": "Nos agences sont ouvertes du lundi au vendredi de 8h à 16h30, et le samedi de 8h à 12h.",
-    "q11_tags": ["horaires", "agence", "ouverture"],
+    "q11_tags": [
+      "horaires",
+      "agence",
+      "ouverture"
+    ],
     "q12_question": "Mes fonds sont-ils sécurisés chez FIADEC-COOP-CA ?",
     "q12_answer": "Oui. FIADEC-COOP-CA est une institution de microfinance agréée et réglementée, conforme aux standards financiers nationaux, ce qui garantit la sécurité et la traçabilité de vos opérations.",
-    "q12_tags": ["sécurité", "agrément", "confiance"],
+    "q12_tags": [
+      "sécurité",
+      "agrément",
+      "confiance"
+    ],
     "q13_question": "Que faire en cas de perte de ma carte ou de mon chéquier ?",
     "q13_answer": "Contactez immédiatement votre agence ou notre service client par téléphone afin de faire opposition et sécuriser votre compte dans les meilleurs délais.",
-    "q13_tags": ["perte", "opposition", "sécurité"],
+    "q13_tags": [
+      "perte",
+      "opposition",
+      "sécurité"
+    ],
     "contact_title": "Vous n'avez pas trouvé de réponse ?",
     "contact_subtitle": "Notre équipe est là pour répondre à toutes vos questions spécifiques.",
     "contact_email_cta": "Nous envoyer un email",
@@ -2177,5 +2247,16 @@
     "reply_fallback": "Merci pour votre message ! Un membre de notre équipe vous répondra rapidement. Vous pouvez aussi nous écrire directement via notre page de contact.",
     "input_placeholder": "Écrivez votre message...",
     "send": "Envoyer"
-  }
+  },
+  "christmas_site_greeting": "La magie de Noël s’invite chez FIADEC",
+  "news_event_category": "Avis aux mutualistes",
+  "news_event_archive_label": "Document d’information · 2026",
+  "news_event_title": "Assemblée générale à Fongo Tongo",
+  "news_event_description": "L’affiche de FIADEC-COOP-CA informe les mutualistes de la tenue de son Assemblée générale à Fongo Tongo. Elle précise la date du 7 novembre 2026 à 09 h précises et le lieu de la rencontre : la salle de réunion du foyer.",
+  "news_event_date_label": "Date annoncée",
+  "news_event_date": "7 novembre 2026 · 09 h",
+  "news_event_location_label": "Lieu annoncé",
+  "news_event_location": "Salle de réunion du foyer, Fongo Tongo",
+  "news_event_open_poster": "Consulter l’affiche",
+  "news_event_poster_alt": "Affiche de FIADEC-COOP-CA informant les mutualistes de la tenue de l’Assemblée générale à Fongo Tongo le 7 novembre 2026."
 }

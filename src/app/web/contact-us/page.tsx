@@ -62,7 +62,7 @@ export default function ContactPage() {
   return (
     <main className="font-inter bg-background">
       {/* Hero */}
-      <section className="relative bg-muted border-b border-border py-16 md:py-24 px-6 text-center">
+      <section data-fiad-reveal className="relative bg-muted border-b border-border py-16 md:py-24 px-6 text-center">
         <div className="relative z-10">
           <h1 className="font-poppins text-3xl md:text-5xl font-bold text-foreground mb-6">{t("contact_us")}</h1>
           <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto text-muted-foreground">
@@ -72,19 +72,19 @@ export default function ContactPage() {
       </section>
 
       {/* Infos */}
-      <section className="py-16 bg-background">
+      <section data-fiad-reveal className="py-16 bg-background">
         <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-          <div className="p-6 rounded-xl bg-card border border-border">
+          <div className="p-6 rounded-xl bg-card border border-border fiadec-motion-card">
             <Clock className="w-12 h-12 mx-auto mb-4 text-primary" />
             <h3 className="font-poppins text-xl font-bold mb-2 text-foreground">{t("web_contact_extra.hours_title")}</h3>
             <p className="text-muted-foreground whitespace-pre-line">{t("web_contact_extra.hours_body")}</p>
           </div>
-          <div className="p-6 rounded-xl bg-card border border-border">
+          <div className="p-6 rounded-xl bg-card border border-border fiadec-motion-card">
             <Users className="w-12 h-12 mx-auto mb-4 text-primary" />
             <h3 className="font-poppins text-xl font-bold mb-2 text-foreground">{t("web_contact_extra.team_title")}</h3>
             <p className="text-muted-foreground">{t("web_contact_extra.team_body")}</p>
           </div>
-          <div className="p-6 rounded-xl bg-card border border-border">
+          <div className="p-6 rounded-xl bg-card border border-border fiadec-motion-card">
             <Send className="w-12 h-12 mx-auto mb-4 text-primary" />
             <h3 className="font-poppins text-xl font-bold mb-2 text-foreground">{t("web_contact_extra.reply_title")}</h3>
             <p className="text-muted-foreground">{t("web_contact_extra.reply_body")}</p>
@@ -93,8 +93,8 @@ export default function ContactPage() {
       </section>
 
       {/* Contact principal */}
-      <section className="py-16 md:py-20 px-6 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16">
-        <div className="bg-card rounded-2xl shadow-sm p-8 border border-border">
+      <section data-fiad-reveal className="py-16 md:py-20 px-6 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <div className="fiadec-motion-card bg-card rounded-2xl shadow-sm p-8 border border-border">
           <h2 className="font-poppins text-2xl font-bold text-foreground mb-6">{t("contact_form_title")}</h2>
 
           <form onSubmit={handleSubmit} className="space-y-5">
@@ -241,7 +241,7 @@ export default function ContactPage() {
       </section>
 
       {/* Carte */}
-      <section className="w-full h-96 relative">
+      <section data-fiad-reveal className="w-full h-96 relative">
         <iframe
           title="Localisation FIADEC-COOP-CA"
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127432.347868078!2d11.446!3d3.848!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x108bcf7b28dfc46f%3A0x300d7f5aeef4000!2sYaound%C3%A9%2C%20Cameroun!5e0!3m2!1sfr!2scm!4v000000"
@@ -257,7 +257,7 @@ export default function ContactPage() {
       </section>
 
       {/* FAQ */}
-      <section className="py-16 md:py-20 bg-muted border-t border-border">
+      <section data-fiad-reveal className="py-16 md:py-20 bg-muted border-t border-border">
         <div className="max-w-4xl mx-auto px-6">
           <div className="text-center mb-16">
             <h2 className="font-poppins text-2xl md:text-3xl font-bold text-foreground mb-4">

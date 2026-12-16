@@ -1,3 +1,4 @@
+import type React from "react";
 import { render, screen } from "@testing-library/react";
 import { usePathname } from "next/navigation";
 import { describe, expect, it, vi } from "vitest";
@@ -7,6 +8,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 vi.mock("next/font/google", () => ({
+  Montserrat: () => ({ variable: "--font-poppins", className: "poppins" }),
   Poppins: () => ({ variable: "--font-poppins", className: "poppins" }),
   Inter: () => ({ variable: "--font-inter", className: "inter" }),
 }));
@@ -22,6 +24,12 @@ vi.mock("@/components/custum/ScrollDirectionButton", () => ({
 }));
 vi.mock("@/components/custum/ChatWidget", () => ({
   default: () => <div data-testid="chat-widget">ChatWidget</div>,
+}));
+
+vi.mock("@/components/custum/PublicMotion", () => ({
+  PublicScrollProgress: () => <div data-testid="public-scroll-progress" />,
+  PublicScrollReveals: () => null,
+  PublicPageTransition: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 
 import RootLayout from "./layout";

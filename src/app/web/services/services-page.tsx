@@ -2,6 +2,7 @@
 
 import { CheckCircle2, Vault, Receipt, Landmark, FileSignature, Lock, Clock3, Target, Banknote, TrendingUp, ShieldCheck } from "lucide-react";
 import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -33,6 +34,7 @@ const filters = [
 
 export default function ServicesPage() {
   const { t } = useTranslation();
+  const reduceMotion = useReducedMotion();
   const [activeFilter, setActiveFilter] = useState<string>(ALL);
 
   const visibleProducts = useMemo(
@@ -43,7 +45,7 @@ export default function ServicesPage() {
   return (
     <main className="font-inter">
       {/* Hero */}
-      <section className="bg-muted py-16 md:py-24 border-b border-border">
+      <section data-fiad-reveal className="bg-muted py-16 md:py-24 border-b border-border">
         <div className="max-w-6xl mx-auto px-6 text-center">
           <h1 className="font-poppins text-3xl md:text-5xl font-bold text-foreground mb-6">
             {t("web_services.hero_title")}
@@ -57,7 +59,7 @@ export default function ServicesPage() {
                 key={filter.key}
                 type="button"
                 onClick={() => setActiveFilter(filter.key)}
-                className={`px-6 py-2 rounded-full border font-inter text-sm font-medium transition-colors ${
+                className={`fiadec-interactive-button px-6 py-2 rounded-full border font-inter text-sm font-medium transition-colors ${
                   activeFilter === filter.key
                     ? "bg-primary text-primary-foreground border-primary"
                     : "border-border text-foreground hover:border-primary"
@@ -71,13 +73,19 @@ export default function ServicesPage() {
       </section>
 
       {/* Product grid */}
-      <section className="py-16 md:py-24 bg-background">
+      <section data-fiad-reveal className="py-16 md:py-24 bg-background">
         <div className="max-w-6xl mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {visibleProducts.map(({ key, Icon, href }) => (
-              <article
+            <AnimatePresence mode="popLayout" initial={false}>
+              {visibleProducts.map(({ key, Icon, href }, index) => (
+              <motion.article
                 key={key}
-                className="bg-card border border-border rounded-xl p-6 hover:shadow-[0px_4px_20px_rgba(0,0,0,0.05)] transition-shadow flex flex-col h-full"
+                layout={!reduceMotion}
+                initial={reduceMotion ? false : { opacity: 0, y: 18, scale: 0.98 }}
+                animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+                exit={reduceMotion ? undefined : { opacity: 0, y: -12, scale: 0.97 }}
+                transition={reduceMotion ? { duration: 0 } : { duration: 0.28, delay: Math.min(index, 5) * 0.035, layout: { type: "spring", stiffness: 320, damping: 30 } }}
+                className="bg-card border border-border fiadec-motion-card rounded-xl p-6 hover:shadow-[0px_4px_20px_rgba(0,0,0,0.05)] transition-shadow flex flex-col h-full"
               >
                 <div className="w-12 h-12 bg-accent text-accent-foreground rounded-lg flex items-center justify-center mb-6">
                   <Icon className="w-6 h-6" />
@@ -99,25 +107,26 @@ export default function ServicesPage() {
                 </div>
                 <Link
                   href={href}
-                  className="w-full text-center py-3 text-primary border-2 border-primary rounded-lg font-inter text-sm font-bold hover:bg-accent transition-colors mt-auto"
+                  className="fiadec-interactive-button w-full text-center py-3 text-primary border-2 border-primary rounded-lg font-inter text-sm font-bold hover:bg-accent transition-colors mt-auto"
                 >
                   {t("web_services.product_cta")}
                 </Link>
-              </article>
-            ))}
+              </motion.article>
+              ))}
+            </AnimatePresence>
           </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="relative py-16 md:py-20 px-6 text-center bg-primary text-primary-foreground">
+      <section data-fiad-reveal className="relative py-16 md:py-20 px-6 text-center bg-primary text-primary-foreground">
         <div className="relative z-10 max-w-3xl mx-auto">
           <h2 className="font-poppins text-2xl md:text-4xl font-bold mb-6">{t("web_services.cta_title")}</h2>
           <p className="text-lg md:text-xl mb-8 opacity-90 font-inter">{t("web_services.cta_text")}</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/web/contact-us"
-              className="px-8 py-4 bg-card text-primary font-bold rounded-full shadow-lg hover:bg-background transition-all duration-300"
+              className="fiadec-interactive-button px-8 py-4 bg-card text-primary font-bold rounded-full shadow-lg hover:bg-background transition-all duration-300"
             >
               {t("web_services.cta_button_consultation")}
             </Link>

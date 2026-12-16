@@ -84,8 +84,8 @@ const HomePage = () => {
   return (
     <div className="flex flex-col w-full font-inter">
       {/* Hero Carousel */}
-      <section
-        className="relative overflow-hidden"
+      <section data-fiad-reveal
+        className="fiadec-home-hero relative overflow-hidden"
         onMouseEnter={() => (autoplayPaused.current = true)}
         onMouseLeave={() => (autoplayPaused.current = false)}
       >
@@ -98,11 +98,11 @@ const HomePage = () => {
                   <img
                     src={image}
                     alt={t(`web_home.${key}_title`)}
-                    className="absolute inset-0 w-full h-full object-cover"
+                    className="absolute inset-0 w-full h-full object-cover fiadec-hero-image"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/10" />
                   <div className="relative z-10 h-full container mx-auto px-6 flex flex-col justify-end pb-20 md:pb-24">
-                    <div className="max-w-xl">
+                    <div className="max-w-xl fiadec-hero-copy">
                       <h1 className="font-poppins text-3xl md:text-5xl font-bold text-white leading-tight mb-4">
                         {t(`web_home.${key}_title`)}
                       </h1>
@@ -112,13 +112,13 @@ const HomePage = () => {
                       <div className="flex flex-wrap gap-4">
                         <Link
                           href="/web/services"
-                          className="bg-primary text-primary-foreground px-8 py-4 rounded-lg hover:bg-primary/90 transition-all font-bold shadow-sm"
+                          className="fiadec-interactive-button bg-primary text-primary-foreground px-8 py-4 rounded-lg hover:bg-primary/90 transition-all font-bold shadow-sm"
                         >
                           {t("web_home.hero_cta_primary")}
                         </Link>
                         <Link
                           href="/web/contact-us"
-                          className="border-2 border-white text-white px-8 py-4 rounded-lg hover:bg-white/10 transition-all font-bold"
+                          className="fiadec-interactive-button border-2 border-white text-white px-8 py-4 rounded-lg hover:bg-white/10 transition-all font-bold"
                         >
                           {t("web_home.hero_cta_secondary")}
                         </Link>
@@ -151,12 +151,12 @@ const HomePage = () => {
       </section>
 
       {/* Key stats */}
-      <section className="py-16 bg-background">
+      <section data-fiad-reveal className="py-16 bg-background">
         <div className="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-6">
           {stats.map(({ key, Icon }) => (
             <div
               key={key}
-              className="bg-card border border-border rounded-xl p-8 text-center hover:shadow-[0px_4px_20px_rgba(0,0,0,0.05)] transition-shadow"
+              className="bg-card border border-border fiadec-motion-card rounded-xl p-8 text-center hover:shadow-[0px_4px_20px_rgba(0,0,0,0.05)] transition-shadow"
             >
               <Icon className="w-10 h-10 text-primary mx-auto mb-4" />
               <h3 className="font-poppins text-3xl font-bold text-foreground mb-2">{t(`web_home.${key}_value`)}</h3>
@@ -169,7 +169,7 @@ const HomePage = () => {
       </section>
 
       {/* Mission / Vision */}
-      <section className="py-16 md:py-24 bg-muted">
+      <section data-fiad-reveal className="py-16 md:py-24 bg-muted">
         <div className="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
           <div className="order-2 md:order-1 rounded-xl overflow-hidden h-[300px] border border-border">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -193,7 +193,7 @@ const HomePage = () => {
       </section>
 
       {/* Products preview */}
-      <section className="py-16 md:py-24 bg-background">
+      <section data-fiad-reveal className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-6">
           <div className="text-center mb-16">
             <h2 className="font-poppins text-2xl md:text-3xl font-bold text-foreground mb-4">
@@ -205,7 +205,7 @@ const HomePage = () => {
             {products.map(({ key, Icon }) => (
               <div
                 key={key}
-                className="bg-card border border-border rounded-xl overflow-hidden hover:shadow-[0px_4px_20px_rgba(0,0,0,0.05)] transition-all p-6"
+                className="bg-card border border-border fiadec-motion-card rounded-xl overflow-hidden hover:shadow-[0px_4px_20px_rgba(0,0,0,0.05)] transition-all p-6"
               >
                 <div className="w-12 h-12 bg-accent text-accent-foreground rounded-lg flex items-center justify-center mb-6">
                   <Icon className="w-6 h-6" />
@@ -222,7 +222,7 @@ const HomePage = () => {
       </section>
 
       {/* Testimonials */}
-      <section className="relative py-16 md:py-24 bg-muted text-center overflow-hidden">
+      <section data-fiad-reveal className="relative py-16 md:py-24 bg-muted text-center overflow-hidden">
         <div className="relative container mx-auto px-6">
           <span className="text-primary font-poppins font-extrabold uppercase tracking-wide text-[17px]">
             {t("web_home.testimonials_kicker")}
@@ -234,7 +234,7 @@ const HomePage = () => {
             {testimonials.map((item) => (
               <div
                 key={item.name}
-                className="relative bg-card border border-border rounded-2xl p-8 shadow-sm flex flex-col justify-between min-h-[380px] transition-all duration-500 hover:border-primary/50 hover:shadow-lg hover:-translate-y-1"
+                className="relative bg-card border border-border fiadec-motion-card rounded-2xl p-8 shadow-sm flex flex-col justify-between min-h-[380px] transition-all duration-500 hover:border-primary/50 hover:shadow-lg hover:-translate-y-1"
               >
                 <div className="flex flex-col items-center">
                   <div className="w-16 h-16 rounded-full bg-primary shadow-lg flex items-center justify-center text-primary-foreground font-extrabold text-2xl mb-4 border-4 border-background">
@@ -261,13 +261,13 @@ const HomePage = () => {
       </section>
 
       {/* CTA */}
-      <section className="py-16 md:py-24 bg-primary text-primary-foreground text-center">
+      <section data-fiad-reveal className="py-16 md:py-24 bg-primary text-primary-foreground text-center">
         <div className="max-w-3xl mx-auto px-6 flex flex-col items-center gap-8">
           <h2 className="font-poppins text-2xl md:text-4xl font-bold">{t("web_home.cta_title")}</h2>
           <p className="font-inter text-lg text-primary-foreground/90">{t("web_home.cta_text")}</p>
           <Link
             href="/web/contact-us"
-            className="bg-card text-primary px-8 py-4 rounded-lg hover:bg-background transition-all font-bold shadow-sm"
+            className="fiadec-interactive-button bg-card text-primary px-8 py-4 rounded-lg hover:bg-background transition-all font-bold shadow-sm"
           >
             {t("web_home.cta_button")}
           </Link>
