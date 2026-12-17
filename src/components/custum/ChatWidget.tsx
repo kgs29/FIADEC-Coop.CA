@@ -5,16 +5,25 @@ import { Bot, MessageCircle, Send, User, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { findAnswer, getEntry, resolveLang } from "./chatbot/engine";
+import { INDICATIVE_NOTE, type KbEntry } from "./chatbot/knowledge";
+
+type Suggestion = { id: string; label: string };
 
 type Message = {
   id: number;
   from: "bot" | "user";
   text: string;
   link?: { href: string; label: string };
+  /** Mention affichée sous la réponse pour les informations indicatives. */
+  note?: string;
+  /** Questions de suite proposées sous la réponse. */
+  suggestions?: Suggestion[];
 };
 
 export default function ChatWidget() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = resolveLang(i18n?.language);
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
@@ -58,9 +67,41 @@ export default function ChatWidget() {
     setMessages((prev) => [...prev, { id, ...msg }]);
   };
 
+  // Thèmes de la base de connaissances proposés en accès rapide (issus du manuel de procédures).
+  const knowledgeTopics = ["credit_overview", "virement_overview", "cheque_encaissement"]
+    .map((id) => getEntry(id))
+    .filter((entry): entry is KbEntry => entry !== null);
+
+  const toSuggestions = (entries: readonly KbEntry[]): Suggestion[] =>
+    entries.map((entry) => ({ id: entry.id, label: entry.label[lang] }));
+
+  const answerFromEntry = (entry: KbEntry, related: readonly KbEntry[]) => {
+    const contactLine = entry.id === "human_contact" ? `\n\n📞 ${PHONE}\n✉️ ${EMAIL_ADDRESS}\n📍 ${LOCATION}` : "";
+    pushMessage({
+      from: "bot",
+      text: `${entry.answer[lang]}${contactLine}`,
+      link: entry.link ? { href: entry.link.href, label: entry.link.label[lang] } : undefined,
+      note: entry.indicative ? INDICATIVE_NOTE[lang] : undefined,
+      suggestions: toSuggestions(related),
+    });
+  };
+
   const handleTopic = (topic: (typeof topics)[number]) => {
     pushMessage({ from: "user", text: topic.label });
     pushMessage({ from: "bot", text: topic.reply, link: topic.link });
+  };
+
+  const handleKnowledgeTopic = (entry: KbEntry) => {
+    pushMessage({ from: "user", text: entry.label[lang] });
+    answerFromEntry(
+      entry,
+      (entry.related ?? []).map((id) => getEntry(id)).filter((e): e is KbEntry => e !== null).slice(0, 4),
+    );
+  };
+
+  const handleSuggestion = (suggestion: Suggestion) => {
+    const entry = getEntry(suggestion.id);
+    if (entry) handleKnowledgeTopic(entry);
   };
 
   const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
@@ -69,12 +110,21 @@ export default function ChatWidget() {
     if (!value) return;
     pushMessage({ from: "user", text: value });
     setInput("");
+    const { entry, suggestions } = findAnswer(value, lang);
+    if (entry) {
+      answerFromEntry(entry, suggestions);
+      return;
+    }
     pushMessage({
       from: "bot",
       text: t("web_chat.reply_fallback"),
       link: { href: "/web/contact-us", label: t("web_chat.link_contact") },
+      suggestions: toSuggestions(suggestions),
     });
   };
+
+  // Les questions de suite ne sont proposées que sous la dernière réponse du bot.
+  const lastBotMessageId = [...messages].reverse().find((m) => m.from === "bot")?.id;
 
   return (
     <>
@@ -117,7 +167,8 @@ export default function ChatWidget() {
                       : "bg-muted text-foreground rounded-bl-sm"
                   }`}
                 >
-                  <p>{m.text}</p>
+                  <p className="whitespace-pre-line">{m.text}</p>
+                  {m.note && <p className="mt-2 text-[11px] leading-snug text-muted-foreground">{m.note}</p>}
                   {m.link && (
                     <Link
                       href={m.link.href}
@@ -126,6 +177,20 @@ export default function ChatWidget() {
                     >
                       {m.link.label} →
                     </Link>
+                  )}
+                  {m.id === lastBotMessageId && m.suggestions && m.suggestions.length > 0 && (
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {m.suggestions.map((suggestion) => (
+                        <button
+                          key={suggestion.id}
+                          type="button"
+                          onClick={() => handleSuggestion(suggestion)}
+                          className="text-xs px-2.5 py-1 rounded-full border border-primary/30 bg-background text-primary font-medium hover:bg-primary/10 transition-colors"
+                        >
+                          {suggestion.label}
+                        </button>
+                      ))}
+                    </div>
                   )}
                 </div>
                 {m.from === "user" && (
@@ -139,7 +204,17 @@ export default function ChatWidget() {
           </div>
 
           {/* Quick replies */}
-          <div className="px-3 pb-2 flex flex-wrap gap-1.5">
+          <div className="px-3 pb-2 flex flex-wrap gap-1.5 max-h-20 overflow-y-auto">
+            {knowledgeTopics.map((entry) => (
+              <button
+                key={entry.id}
+                type="button"
+                onClick={() => handleKnowledgeTopic(entry)}
+                className="text-xs px-2.5 py-1.5 rounded-full bg-primary/10 text-primary font-medium hover:bg-primary/20 transition-colors"
+              >
+                {entry.label[lang]}
+              </button>
+            ))}
             {topics.map((topic) => (
               <button
                 key={topic.key}

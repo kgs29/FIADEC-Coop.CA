@@ -1,6 +1,6 @@
 "use client";
 
-import { BASE_API_URL, EMAIL_ADDRESS, LOCATION, PHONE } from "@/constants/env";
+import { EMAIL_ADDRESS, LOCATION, PHONE } from "@/constants/env";
 import { Clock, Mail, MapPin, MessageSquare, Phone as PhoneIcon, Send, Users } from "lucide-react";
 import { useState } from "react";
 import toast from "react-hot-toast";
